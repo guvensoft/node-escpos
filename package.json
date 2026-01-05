@@ -1,0 +1,48 @@
+{
+  "name": "escpos",
+  "version": "2.4.9",
+  "description": "ESC/POS printer driver for Node.js (Network/Console only, no native deps)",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guvensoft/node-escpos.git"
+  },
+  "keywords": [
+    "escpos",
+    "printer",
+    "network",
+    "tcp"
+  ],
+  "author": "lsong",
+  "contributors": [
+    "Jose Vera <hola@jose.com.co>",
+    "Sébastien Vidal <Psychopoulet@GitHub.com>",
+    "Yu Yongwoo <uyu423@gmail.com>",
+    "Attawit Kittikrairit <atton16@gmail.com>",
+    "Risley Lima <risley@rlimainfo.com.br>"
+  ],
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/guvensoft/node-escpos/issues"
+  },
+  "homepage": "https://github.com/guvensoft/node-escpos#readme",
+  "files": [
+    "adapter/",
+    "*.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "iconv-lite": "*",
+    "mutable-buffer": "^2.0.3"
+  },
+  "devDependencies": {
+    "mocha": "*"
+  },
+  "engines": {
+    "node": ">=8.x"
+  }
+}
