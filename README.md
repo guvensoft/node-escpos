@@ -1,11 +1,3 @@
-# ESCPOS [![npm version](https://badge.fury.io/js/escpos.svg)](https://www.npmjs.com/package/escpos )
-
-ESC/POS printer driver for Node.js.
-
-This fork is **Network/Console only** (TCP 9100 style). USB/Serial adapters and image printing were removed to avoid native dependencies.
-
-[![NPM](https://nodei.co/npm/escpos.png?downloads=true&downloadRank=true&stars=true)](https://npmjs.org/escpos )
-
 ## Installation
 
 ### npm
@@ -17,39 +9,6 @@ $ npm i escpos --save
 ```bash
 $ yarn add escpos
 ```
-
-## Example
-
-````javascript
-const escpos = require('escpos');
-
-// Select the adapter based on your printer type
-const host = process.env.ESCPOS_HOST || '127.0.0.1';
-const port = Number(process.env.ESCPOS_PORT || 9100);
-const device  = new escpos.Network(host, port);
-
-const options = { encoding: "GB18030" /* default */ }
-// encoding is optional
-
-const printer = new escpos.Printer(device, options);
-
-
-
-device.open(function(){
-  printer
-  .font('a')
-  .align('ct')
-  .style('bu')
-  .size(1, 1)
-  .text('The quick brown fox jumps over the lazy dog')
-  .text('敏捷的棕色狐狸跳过懒狗')
-  .barcode('1234567', 'EAN8')
-  .qrcode('https://github.com/song940/node-escpos')
-  .cut()
-  .close();
-});
-````
-- See `./examples` for more examples.
 
 ----
 ## Adapter
@@ -79,12 +38,6 @@ Triggers the callback function when done.
 #### close(function callback)
 
 Closes the current device connection.
-
-----
-
-## Server
-
-`escpos.Server` accepts incoming TCP connections and forwards received bytes to the configured device (useful as a lightweight bridge/proxy).
 
 ----
 
@@ -232,6 +185,12 @@ Printer Buzzer (Beep sound).
 
 "n" Refers to the number of buzzer times.
 "t" Refers to the buzzer sound length in (t * 100) milliseconds.
+
+----
+
+## Screencast
+
+![img_1031](https://user-images.githubusercontent.com/8033320/29250339-d66ce470-807b-11e7-89ce-9962da88ca18.JPG)
 
 ----
 
